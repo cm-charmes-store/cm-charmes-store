@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>C&M Charmes</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="top">
+      Frete grátis acima de R$ 299 • 5% OFF no Pix • Troca fácil em 7 dias
+    </div>
+    <header>
+      <div class="wrap">
+        <a class="logo" href="#inicio">C&M CHARMES</a>
+        <nav>
+          <a href="#colecao">Coleção</a><a href="#categorias">Categorias</a
+          ><a href="#medidas">Guia de Medidas</a>
+        </nav>
+        <div class="search">
+          <input
+            id="q"
+            type="search"
+            placeholder="Buscar vestido, saia, culto…"
+            aria-label="Buscar peças"
+            autocomplete="off"
+          />
+          <div id="sug"></div>
+        </div>
+        <button class="main" id="bag">
+          Carrinho (<span id="count">0</span>)
+        </button>
+      </div>
+    </header>
+    <main id="inicio">
+      <div class="hero">
+        <i class="petal" style="left: 46%; top: 12%"></i
+        ><i class="petal" style="left: 90%; top: 30%; animation-delay: -2s"></i
+        ><i class="petal" style="left: 8%; top: 62%; animation-delay: -4s"></i
+        ><i
+          class="petal"
+          style="left: 62%; top: 70%; scale: 1.7; animation-delay: -1s"
+        ></i>
+        <div>
+          <h1 id="heroName"></h1>
+          <p id="heroPrice"></p>
+          <button class="buy" id="heroBuy">Compra rápida</button>
+        </div>
+        <div id="heroImg"></div>
+        <div class="dots" id="dots"></div>
+        <div class="info">
+          <span>Elegância que acompanha a sua fé</span
+          ><span>100% forrado, zero transparência</span
+          ><span>Midi e longo para culto, congresso e dia a dia</span>
+        </div>
+      </div>
+      <section id="categorias">
+        <h2>Para qual ocasião?</h2>
+        <div class="cats" id="cats"></div>
+      </section>
+      <section id="colecao">
+        <h2>A coleção</h2>
+        <div class="bar" id="tags">
+          <select id="sort" aria-label="Ordenar">
+            <option value="">Destaques</option>
+            <option value="asc">Menor Preço</option>
+            <option value="desc">Maior Preço</option>
+          </select>
+        </div>
+        <p id="found" aria-live="polite" style="margin-bottom: 16px"></p>
+        <div class="grid" id="grid"></div>
+      </section>
+      <div class="split">
+        <div id="feature"></div>
+        <div>
+          <h2>Relógios Femininos e Masculinos</h2>
+          <h3>Modelos</h3>
+          <p>Com alças de Couro ou Aço.</p>
+          <h3>Cores e Estilos</h3>
+          <p>Estilos Prateados e Dourados para o seu gosto.</p>
+
+          <h3>Venha experimentar e escolher seu novo acessório!</h3>
+        </div>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <span
+          > C&M Charmes moda evangélica • C&M Charmes moda evangélica •
+        </span>
+      </div>
+      <div class="strip" id="strip"></div>
+      <section id="medidas">
+        <h2>Guia de Medidas</h2>
+        <p>
+          Medidas do corpo em cm (referência ilustrativa). Entre dois tamanhos,
+          escolha o maior.
+        </p>
+        <div id="guide"></div>
+      </section>
+    </main>
+    <footer>C&M Charmes • Moda para se sentir bem vestida</footer>
+    <dialog id="modal" aria-label="Detalhes da peça"></dialog>
+    <dialog id="drawer" aria-label="Carrinho"></dialog>
+    <div id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
