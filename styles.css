@@ -629,6 +629,30 @@ small {
   margin-top: 14px;
 }
 
+.split-natal {
+  margin-top: 2rem;
+  align-items: center;
+}
+
+.split-natal .natal-photo-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.split-natal .ph img {
+  width: 100%;
+  min-height: 420px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 14px;
+  display: block;
+}
+
 @media (min-width: 800px) {
   .split {
     grid-template-columns: 1fr 1fr;
@@ -800,5 +824,289 @@ footer {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Modal estilo vitrine (miniaturas + foto grande + pílulas + CONFIRMAR) */
+dialog.qv-modal-shein {
+  width: min(920px, 94vw);
+  max-height: 92vh;
+  padding: 24px;
+  border: none;
+  border-radius: 12px;
+  background: #fff;
+  color: #111;
+  position: relative;
+  overflow: auto;
+}
+
+dialog.qv-modal-shein::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.qv-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+  color: #333;
+}
+
+.qv-layout {
+  display: grid;
+  grid-template-columns: 74px minmax(260px, 1.15fr) 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.qv-thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 460px;
+  overflow-y: auto;
+}
+
+.qv-thumb {
+  padding: 2px;
+  border: 1.5px solid #e5e5e5;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+}
+
+.qv-thumb.active {
+  border-color: #111;
+}
+
+.qv-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  border-radius: 4px;
+}
+
+.qv-stage {
+  background: #f6f6f6;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+}
+
+.qv-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.qv-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.qv-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111;
+}
+
+.qv-sku {
+  font-size: 0.85rem;
+  color: #777;
+}
+
+.qv-price-big {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #111;
+  margin-top: 4px;
+}
+
+.qv-pix {
+  font-size: 0.9rem;
+  color: #9d174d;
+  font-weight: 600;
+}
+
+.qv-divider {
+  border: none;
+  border-top: 1px dashed #e2e2e2;
+  margin: 8px 0;
+}
+
+.qv-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+}
+
+.qv-sub {
+  color: #555;
+}
+
+.qv-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 18px;
+}
+
+.qv-pill {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #d4d4d4;
+  background: #fff;
+  color: #111;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.qv-pill.active {
+  border-color: #111;
+  font-weight: 700;
+}
+
+.qv-confirm {
+  width: 100%;
+  padding: 15px 20px;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.qv-confirm:hover {
+  background: #222;
+}
+
+/* Responsivo para celular */
+@media (max-width: 720px) {
+  .qv-layout {
+    grid-template-columns: 1fr;
+  }
+  .qv-thumbs {
+    flex-direction: row;
+    order: 2;
+    max-height: none;
+    overflow-x: auto;
+  }
+  .qv-thumb {
+    width: 60px;
+    flex: 0 0 60px;
+  }
+  .qv-stage {
+    order: 1;
+  }
+  .qv-info {
+    order: 3;
+  }
+}
+
+.relogios-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.quadro-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+.btn-claro {
+  background: #fde7f0;
+  color: #4a1026;
+  border: none;
+  padding: 0.85rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-escuro {
+  background: #2d0818;
+  color: #fff8fa;
+  border: none;
+  padding: 0.85rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Limita o tamanho do modal para caber na tela sem cortar */
+#modal {
+  width: min(820px, 94vw);
+  max-height: 90vh;
+  padding: 20px;
+  border: none;
+  border-radius: 14px;
+  background: #fff;
+  overflow: auto;
+}
+
+#modal .cols {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Remove o zoom exagerado e mostra a peça inteira */
+#modal .qv-photo,
+#modal .ph {
+  width: 100%;
+  max-height: 68vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f4f6;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#modal .qv-photo img,
+#modal .ph img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  display: block;
+}
+
+/* Ajuste para celular */
+@media (max-width: 680px) {
+  #modal .cols {
+    grid-template-columns: 1fr;
+  }
+
+  #modal .qv-photo,
+  #modal .ph,
+  #modal .qv-photo img,
+  #modal .ph img {
+    max-height: 50vh;
   }
 }
