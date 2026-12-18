@@ -13,8 +13,11 @@ const btn = (text, fn, cls = "") =>
     className: cls,
     onclick: fn,
   });
-const brl = (v) =>
-  v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+function brl(v) {
+  const num = Number(v);
+  const seguro = Number.isFinite(num) ? num : 0;
+  return seguro.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
 const CATS = {
   all: "Toda Coleção",
   vestidos: "Vestidos Midi & Longos",
@@ -60,53 +63,91 @@ const P = [
   id, nome: a[0], cat: a[1], preco: a[2], antes: a[3], novo: a[4], comp: a[5], tec: a[6], img: a[7],
 }));
 
-const WHATSAPP_LOJA = "5591982527889"; // Substitua pelo número da loja com DDI + DDD + número (só dígitos)
+const WHATSAPP_LOJA = "5591983950691";
 
 async function send(e) {
   e.preventDefault();
   if (sending || !cart.length) return;
 
-  const t = totals();
-  const itensTexto = cart
-    .map((i) => {
-      const p = P[i.id];
-      return `• ${p.nome} (${i.t}) x${i.q} — ${brl(p.preco * i.q)}`;
-    })
-    .join("\n");
-
-  const mensagem = [
-    "*Novo pedido — C&M Charmes*",
-    "",
-    `*Cliente:* ${form.nome || ""}`,
-    `*WhatsApp:* ${form.whatsapp || ""}`,
-    `*Endereço:* ${form.endereco || ""}`,
-    `*Pagamento:* ${pay}`,
-    "",
-    "*Itens:*",
-    itensTexto,
-    "",
-    `Subtotal: ${brl(t.subtotal)}`,
-    `Desconto Pix 5%: − ${brl(t.desconto)}`,
-    `Frete: ${t.frete ? brl(t.frete) : "Grátis"}`,
-    `*Total: ${brl(t.total)}*`,
-  ].join("\n");
-
-  const url = `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(mensagem)}`;
-
   sending = true;
   msg.textContent = "Abrindo WhatsApp…";
   drawer();
 
-  const janela = window.open(url, "_blank", "noopener,noreferrer");
-  if (!janela) {
-    window.location.href = url;
+  try {
+    const t = totals();
+    const itensTexto = cart
+      .map((i) => {
+        const p = P[i.id] || {};
+        const nome = p.nome || `Peça #${i.id}`;
+        const preco = Number(p.preco) || 0;
+        const qtd = Number(i.q) || 1;
+        return `• ${nome} (${i.t || "Único"}) x${qtd} — ${brl(preco * qtd)}`;
+      })
+      .join("\n");
+
+    const mensagem = [
+      "*Novo pedido — C&M Charmes*",
+      "",
+      `*Cliente:* ${form.nome || ""}`,
+      `*WhatsApp:* ${form.whatsapp || ""}`,
+      `*Endereço:* ${form.endereco || ""}`,
+      `*Pagamento:* ${pay || ""}`,
+      "",
+      "*Itens:*",
+      itensTexto,
+      "",
+      `Subtotal: ${brl(t.subtotal)}`,
+      `Desconto Pix 5%: − ${brl(t.desconto)}`,
+      `Frete: ${t.frete ? brl(t.frete) : "Grátis"}`,
+      `*Total: ${brl(t.total)}*`,
+    ].join("\n");
+
+    const url = `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(mensagem)}`;
+    const janela = window.open(url, "_blank", "noopener,noreferrer");
+    if (!janela) {
+      window.location.href = url;
+    }
+
+    cart = [];
+    save();
+    msg.textContent = "Pedido preparado para o WhatsApp!";
+  } catch (err) {
+    console.error(err);
+    msg.textContent = "Não foi possível abrir o WhatsApp. Seu carrinho continua salvo.";
+  } finally {
+    sending = false;
+    drawer();
+  }
+}
+
+function aplicarImagemComFallback(img, src, fallbackEl) {
+  if (!img) return;
+
+  const ativarFallback = () => {
+    img.removeAttribute("src");
+    img.style.display = "none";
+    if (fallbackEl) {
+      fallbackEl.style.display = "flex";
+    }
+    img.parentElement?.classList.add("no-image");
+  };
+
+  img.onerror = ativarFallback;
+
+  img.onload = () => {
+    img.style.display = "";
+    if (fallbackEl) {
+      fallbackEl.style.display = "none";
+    }
+    img.parentElement?.classList.remove("no-image");
+  };
+
+  if (!src) {
+    ativarFallback();
+    return;
   }
 
-  cart = [];
-  save();
-  sending = false;
-  msg.textContent = "Pedido preparado para o WhatsApp!";
-  drawer();
+  img.src = src;
 }
 
 // Ordem das 4 fotos da faixa (#strip) abaixo do letreiro:
@@ -551,42 +592,6 @@ function drawer() {
     ...items,
     f,
   );
-}
-async function send(e) {
-  e.preventDefault();
-  if (sending) return;
-  const body = {
-    cliente: { ...form },
-    pagamento: pay,
-    itens: cart.map((i) => ({
-      id: i.id,
-      nome: P[i.id].nome,
-      tamanho: i.t,
-      quantidade: i.q,
-      preco: P[i.id].preco,
-    })),
-    ...totals(),
-  };
-  sending = true;
-  msg.textContent = "";
-  drawer();
-  try {
-    const r = await fetch("http://localhost:3333/pedidos", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!r.ok) throw 0;
-    cart = [];
-    save();
-    msg.textContent = "Pedido recebido! Vamos falar com você pelo WhatsApp.";
-  } catch (err) {
-    msg.textContent =
-      "Não foi possível enviar agora. Seu carrinho continua salvo neste aparelho; tente de novo em instantes.";
-  }
-  sending = false;
-  drawer();
 }
 if ($("#bag")) {
   $("#bag").onclick = () => {
