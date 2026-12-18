@@ -1,0 +1,27 @@
+flowchart TB
+    subgraph ClientSide["Camada Cliente (Vitrine Web)"]
+        UI[Catálogo, Filtros & Sacola]
+        Storage[(localStorage / Estado Local)]
+    end
+
+    subgraph ServerSide["Camada Back-end (Node.js + TypeScript)"]
+        Routes[Rotas REST: GET /produtos, POST /pedidos]
+        Validator[Validação Estrita de Contrato]
+        Domain[Regras Zero Trust, Preço & Estoque]
+        Repo[Camada de Persistência]
+    end
+
+    subgraph DataLayer["Banco de Dados"]
+        PG[(Tabelas: produtos, pedidos, itens_pedido)]
+    end
+
+    subgraph SecOps["Práticas DevSecOps & CI"]
+        Env[Variáveis de Ambiente / Segredos Isolados]
+        CI[GitHub Actions: Typecheck, Build & Auditoria]
+    end
+
+    UI --> Storage
+    UI -->|JSON: produtoId, tamanho, qtd| Routes
+    Routes --> Validator --> Domain --> Repo --> PG
+    Domain -.->|Configuração sem segredos no código| Env
+    CI -.->|Valida código e dependências a cada push| Routes

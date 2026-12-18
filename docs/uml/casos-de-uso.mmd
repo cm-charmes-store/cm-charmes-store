@@ -1,0 +1,19 @@
+flowchart LR
+    Cliente((Cliente))
+    Gestor((Gestor / Loja))
+    Pipeline((CI / DevSecOps))
+
+    subgraph Sistema C&M Charmes
+        UC1([Explorar Catálogo e Filtros])
+        UC2([Selecionar Tamanho e Montar Sacola])
+        UC3([Enviar Pedido para Validação e Registro])
+        UC4([Gerenciar Peças, Preços e Estoque])
+        UC5([Rodar Checagens de Tipos, Build e Segurança])
+    end
+
+    Cliente --> UC1
+    Cliente --> UC2
+    Cliente --> UC3
+
+    Gestor --> UC4
+    Pipeline --> UC5

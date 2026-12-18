@@ -1,0 +1,28 @@
+sequenceDiagram
+    actor Cliente
+    participant Front as Front-end (Vitrine Web)
+    participant API as API Node.js + TypeScript
+    participant DB as Banco de Dados / Persistência
+
+    Cliente->>Front: Escolhe peça, tamanho, quantidade e envia pedido
+    Front->>API: POST /pedidos { cliente, itens: [{ produtoId, tamanho, qtd }] }
+    API->>API: Valida schema e tipos na entrada
+
+    alt Payload inválido
+        API-->>Front: HTTP 400 Bad Request
+        Front-->>Cliente: Exibe mensagem de validação
+    else Payload válido
+        API->>DB: Consulta preço oficial, ativo e estoque disponível
+        DB-->>API: Retorna dados oficiais
+        API->>API: Recalcula total no servidor e confere estoque (Zero Trust)
+
+        alt Estoque insuficiente ou produto inativo
+            API-->>Front: HTTP 409 / 422 (Estoque indisponível)
+            Front-->>Cliente: Informa indisponibilidade da peça
+        else Estoque disponível
+            API->>DB: Grava Pedido + ItemPedido (preço congelado) e desconta estoque
+            DB-->>API: Confirma persistência e ID do pedido
+            API-->>Front: HTTP 201 Created { pedidoId, totalOficial, status }
+            Front-->>Cliente: Exibe confirmação
+        end
+    end

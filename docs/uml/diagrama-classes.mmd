@@ -1,0 +1,55 @@
+classDiagram
+    class Produto {
+        +UUID id
+        +String nome
+        +String categoria
+        +String tamanho
+        +Decimal preco
+        +Int estoque
+        +Boolean ativo
+        +verificarDisponibilidade(qtd: Int) Boolean
+        +baixarEstoque(qtd: Int) Void
+    }
+
+    class Pedido {
+        +UUID id
+        +String clienteNome
+        +String telefone
+        +String endereco
+        +FormaPagamento formaPagamento
+        +StatusPedido status
+        +Decimal totalOficial
+        +DateTime criadoEm
+        +calcularTotalOficial() Decimal
+    }
+
+    class ItemPedido {
+        +UUID id
+        +UUID pedidoId
+        +UUID produtoId
+        +String tamanho
+        +Int quantidade
+        +Decimal precoUnitarioCongelado
+        +calcularSubtotal() Decimal
+    }
+
+    class FormaPagamento {
+        <<enumeration>>
+        PIX
+        BOLETO
+        CARTAO
+        WHATSAPP
+    }
+
+    class StatusPedido {
+        <<enumeration>>
+        PENDENTE
+        CONFIRMADO
+        ENVIADO
+        CANCELADO
+    }
+
+    Pedido "1" *-- "1..*" ItemPedido : contém
+    Produto "1" -- "0..*" ItemPedido : referencia
+    Pedido --> FormaPagamento : utiliza
+    Pedido --> StatusPedido : possui
