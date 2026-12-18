@@ -266,7 +266,8 @@ function openModal(p) {
       el(
         "div",
         { className: "qv-details" },
-        el("small", { textContent: `100% forrado • ${p.comp} • ${p.tec} • Peça única` }),
+        // Em openModal(p):
+        el("small", { textContent: `${p.comp} • ${p.tec} • Peça única` }),
         ...prices(p),
         btn(
           "Adicionar ao Carrinho",
@@ -500,7 +501,7 @@ function render() {
           { className: "card" },
           ph,
           el("h3", { textContent: p.nome }),
-          el("small", { textContent: `100% forrado • ${p.comp}` }),
+          el("small", { textContent: `${p.comp} • ${p.tec}` }),
           ...prices(p),
           el("span", { className: "badge-unica", textContent: "Peça única" }),
           btn("Ver Detalhes", () => openModal(p)),
