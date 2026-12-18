@@ -38,10 +38,10 @@
 
 ## 📐 Modelagem UML
 
-### 1. Diagrama de Casos de Uso
+### 1. Diagrama de Casos de Uso (Atores)
 
 <div align="center">
-  <img src="docs/uml/casos-de-uso.png" alt="Diagrama de Casos de Uso UML - C&M Charmes Moda" width="100%" />
+  <img src="docs/uml/casos-de-uso.png" alt="Diagrama de Casos de Uso UML - C&M Charmes Moda (atores em boneco: Cliente, Gestor / Loja e CI / DevSecOps)" width="100%" />
 </div>
 
 ### 2. Diagrama de Classes (Domínio e Estoque)
