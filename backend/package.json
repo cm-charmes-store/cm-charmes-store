@@ -1,0 +1,22 @@
+{
+  "name": "cm-charmes-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Esqueleto inicial da API da C&M Charmes Moda em Node.js + TypeScript + Fastify + Zod",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@fastify/cors": "^9.0.1",
+    "fastify": "^4.28.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.3"
+  }
+}

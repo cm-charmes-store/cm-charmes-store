@@ -1,0 +1,37 @@
+name: CI & DevSecOps Checks
+
+on:
+  push:
+    branches: ["main", "develop"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  backend-security-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./backend
+
+    steps:
+      - name: Checkout do codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Checar tipagem TypeScript
+        run: npm run typecheck
+
+      - name: Compilar projeto
+        run: npm run build
+
+      - name: Auditar dependencias (npm audit)
+        run: npm audit --audit-level=high
