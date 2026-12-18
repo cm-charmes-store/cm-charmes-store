@@ -1,8 +1,3 @@
-# Remove README.md anterior, caso exista neste repositório
-rm -f README.md
-
-# Grava o novo README.md seguindo exatamente a estrutura e estilo do padrão antigo
-printf '%s\n' \
 '<div align="center">' \
 '' \
 '# 👗 C&M Charmes Moda — E-commerce Full-Stack' \
