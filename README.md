@@ -1,6 +1,6 @@
 <div align="center">
 
-# 👗 C&M Charmes Moda — E-commerce Full-Stack em Desenvolviemnto
+# 👗 C&M Charmes Moda — E-commerce Full-Stack em Desenvolvimento
 
 **Vitrine digital e sistema de pedidos para moda feminina, evoluindo de front-end estático para arquitetura back-end tipada com foco em Zero Trust e DevSecOps.**
 
